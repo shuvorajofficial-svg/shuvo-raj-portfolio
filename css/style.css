@@ -1503,3 +1503,29 @@ body {
   .personal-gallery-slider .gallery-slide,.personal-gallery-slider .gallery-slide img,.gallery-dot.is-active::after{transition:none;animation:none;}
   .personal-gallery-slider .gallery-slide.is-active img{transform:none;}
 }
+
+
+/* Home page only: unified personal photo gallery */
+.home-page .personal-gallery-masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(180px,22vw,270px);gap:16px;align-items:stretch}
+.home-page .gallery-tile{margin:0;min-width:0;overflow:hidden;border:1px solid rgba(232,121,189,.25);border-radius:18px;background:radial-gradient(ellipse at center,#392447,#160e20);box-shadow:0 18px 42px rgba(0,0,0,.25)}
+.home-page .gallery-tile-one{grid-row:span 2}.home-page .gallery-tile-three{grid-column:span 2}
+.home-page .gallery-open{position:relative;display:block;width:100%;height:100%;min-height:0;padding:10px;border:0;background:transparent;cursor:zoom-in;overflow:hidden}
+.home-page .gallery-open img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:11px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.3));transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.home-page .gallery-open:hover img,.home-page .gallery-open:focus-visible img{transform:scale(1.045);filter:drop-shadow(0 15px 28px rgba(232,121,189,.2))}
+.home-page .gallery-open::after{content:"";position:absolute;inset:45% 10px 10px;border-radius:0 0 11px 11px;background:linear-gradient(transparent,rgba(8,5,14,.66));pointer-events:none;opacity:.8}
+.home-page .gallery-photo-index{position:absolute;z-index:2;left:25px;bottom:23px;color:#fff;font:700 9px "Space Grotesk",sans-serif;letter-spacing:1.8px;text-shadow:0 2px 10px #000}
+.home-page .gallery-expand{position:absolute;z-index:3;top:19px;right:19px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#170f25aa;color:#fff;opacity:0;transform:translateY(5px);transition:opacity .3s ease,transform .3s ease}
+.home-page .gallery-open:hover .gallery-expand,.home-page .gallery-open:focus-visible .gallery-expand{opacity:1;transform:translateY(0)}
+.home-page .gallery-hint{margin:14px 0 0;text-align:center;color:var(--muted,#c6b8ce);font-size:12px;letter-spacing:.3px}
+.gallery-lightbox{position:fixed;z-index:9999;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:65px 6vw 75px;background:rgba(7,4,12,.94);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.gallery-lightbox.is-open{opacity:1;visibility:visible}
+.gallery-lightbox-image{display:block;max-width:min(78vw,1100px);max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 25px 80px #0009;transform:scale(.96);transition:transform .35s ease}
+.gallery-lightbox.is-open .gallery-lightbox-image{transform:scale(1)}
+.gallery-lightbox button{position:relative;z-index:2;flex:0 0 auto;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#281a35;color:#fff;font-size:27px;line-height:1;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.gallery-lightbox button:hover{background:#8e477c;transform:scale(1.06)}
+.gallery-lightbox .gallery-lightbox-close{position:absolute;top:22px;right:25px;font-size:30px}
+.gallery-lightbox-caption{position:absolute;bottom:22px;left:0;right:0;margin:0;text-align:center;color:#f4d9eb;font:700 9px "Space Grotesk";letter-spacing:2px}
+body.gallery-lightbox-open{overflow:hidden}
+@media(max-width:760px){.home-page .personal-gallery-masonry{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(170px,42vw,250px);gap:10px}.home-page .gallery-tile-one{grid-row:span 2}.home-page .gallery-tile-three{grid-column:span 1}.home-page .gallery-open{padding:6px}.home-page .gallery-photo-index{left:13px;bottom:14px;font-size:7px;letter-spacing:1px}.home-page .gallery-expand{top:12px;right:12px;width:29px;height:29px;opacity:1;transform:none}.gallery-lightbox{gap:7px;padding:65px 8px}.gallery-lightbox-image{max-width:calc(100vw - 104px);max-height:78vh}.gallery-lightbox button{width:34px;height:34px;font-size:22px}.gallery-lightbox .gallery-lightbox-close{top:15px;right:15px}}
+@media(max-width:420px){.home-page .personal-gallery-masonry{grid-template-columns:1fr;grid-auto-rows:260px}.home-page .gallery-tile-one{grid-row:span 1}.home-page .gallery-tile-three{grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){.home-page .gallery-open img,.gallery-lightbox,.gallery-lightbox-image,.gallery-lightbox button{transition:none}}
