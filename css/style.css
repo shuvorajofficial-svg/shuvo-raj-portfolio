@@ -1216,3 +1216,39 @@ body {
   .skill-art::before,.skill-art::after { animation:none; }
   .skill-visual-card,.skill-art svg { transition:none; }
 }
+
+
+/* Projects page — illustrated project previews */
+.project-card{overflow:hidden;padding:0;position:relative}
+.project-card>.eyebrow,.project-card>h2,.project-card>p:not(.eyebrow),.project-card>.tags,.project-card>small{margin-left:24px;margin-right:24px}
+.project-card>.eyebrow{margin-top:22px}
+.project-card>h2{font:600 21px "Space Grotesk";margin-top:0;margin-bottom:9px}
+.project-card>p:not(.eyebrow){font-size:12px;color:var(--muted);line-height:1.8}
+.project-card>.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px;margin-bottom:18px}
+.project-card>.tags span{font-size:9px;padding:5px 9px;border:1px solid #e879bd45;border-radius:30px;color:#f3b8dc;background:#e879bd0d}
+.project-card>small{display:block;color:var(--muted);font-size:9px;margin-bottom:22px}
+.project-art{height:205px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;border-bottom:1px solid #ffffff12}
+.project-art:before,.project-art:after{content:"";position:absolute;pointer-events:none}
+.project-art>span{position:absolute;z-index:4;left:17px;bottom:13px;font:700 9px "Space Grotesk";letter-spacing:2px;color:#fff;background:#10091a99;padding:7px 10px;border:1px solid #ffffff35;border-radius:30px;backdrop-filter:blur(8px)}
+.project-art:before{width:58%;height:65%;top:15%;left:21%;border:1px solid #ffffff55;border-radius:12px;background:linear-gradient(145deg,#ffffff25,#ffffff05);box-shadow:0 18px 40px #0006;transform:rotate(-5deg);transition:transform .5s ease,scale .5s ease}
+.project-card:hover .project-art:before{transform:rotate(0) translateY(-5px);scale:1.04}
+.project-art:after{width:36%;height:5px;top:30%;left:32%;border-radius:8px;background:#ffffffa8;box-shadow:0 17px 0 #ffffff70,0 34px 0 #ffffff40,0 51px 0 #ffffff30}
+.art-news{background:radial-gradient(ellipse at 75% 25%,#a75b9d,#34234e 48%,#151020)}
+.art-news:before{background:linear-gradient(120deg,#f5e7f2 0 31%,#b65d9d 31% 34%,#261a39 34%);border-color:#f7c9e8}
+.art-news:after{background:#dba7cb;box-shadow:0 17px 0 #b98bb6,0 34px 0 #8d6a9e,0 51px 0 #ffffff50}
+.art-shop{background:radial-gradient(circle at 50% 45%,#e4b6dc,#8b5e9c 50%,#21152d)}
+.art-shop:before{width:27%;height:68%;left:36%;top:12%;border:5px solid #20152a;border-radius:18px;background:linear-gradient(150deg,#f9e7f4,#c58bc5 55%,#6a477e);transform:rotate(8deg)}
+.art-shop:after{width:17%;height:35px;left:41.5%;top:37%;border-radius:8px;background:#ffffffc9;box-shadow:0 48px 0 -9px #4c2b60,0 65px 0 -12px #ffffff80}
+.art-food{background:radial-gradient(circle at 50% 45%,#5a9c83,#193c3c 65%,#101b24)}
+.art-food:before{width:125px;height:125px;left:calc(50% - 62px);top:17%;border-radius:50%;background:radial-gradient(circle,#f6d78c 0 8%,#e78d65 9% 19%,#6db18b 20% 29%,#f4e2b9 30% 43%,#d77d5f 44% 49%,#e8d7b7 50% 57%,#294e4a 58%);transform:none}
+.art-food:after{width:45px;height:45px;left:calc(50% - 22px);top:36%;border-radius:50%;background:#f2d28a;box-shadow:0 0 0 10px #ffffff18,0 0 35px #f2d28a55}
+.art-med{background:radial-gradient(circle at 50% 45%,#4778a5,#18283f 65%,#101522)}
+.art-med:before{width:120px;height:135px;left:calc(50% - 60px);top:12%;background:linear-gradient(135deg,#e9f5ff,#8bb7d5);border:1px solid #d9efff;transform:rotate(4deg)}
+.art-med:after{width:75px;height:4px;left:calc(50% - 37px);top:39%;background:#d85b88;box-shadow:0 13px 0 #4e78a5,0 26px 0 #4e78a5,0 39px 0 #4e78a5,0 52px 0 #4e78a5}
+.art-design{background:radial-gradient(circle at 65% 35%,#a65d9c,#38224f 60%,#171020)}
+.art-design:before{width:135px;height:105px;left:calc(50% - 67px);top:23%;background:linear-gradient(135deg,#f4b8d9 0 33%,#8e6bd1 33% 66%,#e8c58d 66%);transform:rotate(-8deg)}
+.art-design:after{width:36px;height:36px;left:calc(50% - 18px);top:39%;border-radius:50%;background:#fff8e9;box-shadow:0 0 0 12px #ffffff20}
+.art-video{background:radial-gradient(circle at 50% 45%,#a45c77,#3c1e3b 60%,#15101f)}
+.art-video:before{width:150px;height:105px;left:calc(50% - 75px);top:23%;background:linear-gradient(135deg,#f4b3c9,#8a4b83 55%,#29203d);transform:rotate(5deg)}
+.art-video:after{width:0;height:0;left:calc(50% - 10px);top:39%;border-top:17px solid transparent;border-bottom:17px solid transparent;border-left:27px solid #fff;filter:drop-shadow(0 2px 5px #0008)}
+@media(max-width:680px){.project-art{height:190px}.project-card>.eyebrow,.project-card>h2,.project-card>p:not(.eyebrow),.project-card>.tags,.project-card>small{margin-left:19px;margin-right:19px}}
