@@ -155,27 +155,27 @@ ABOUT ME <span>♙</span>
     </div>
     <p class="gallery-note">Personal moments, captured along the way.</p>
   </div>
-  <div class="personal-gallery-slider" aria-label="Rotating personal photo gallery">
-    <div class="personal-gallery-grid">
-      <figure class="gallery-photo gallery-slide is-active" aria-hidden="false">
-        <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.52.jpeg" alt="Shuvo Raj sharing a personal moment outdoors" loading="eager">
-        <span class="gallery-photo-index">01 / PERSONAL MOMENTS</span>
-      </figure>
-      <figure class="gallery-photo gallery-slide" aria-hidden="true">
+  <div class="personal-gallery-masonry" aria-label="Personal photo gallery">
+    <figure class="gallery-tile gallery-tile-one">
+      <button class="gallery-open" type="button" aria-label="View personal moment photo 1">
+        <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.52.jpeg" alt="Shuvo Raj sharing a personal moment outdoors" loading="lazy">
+        <span class="gallery-photo-index">01 / PERSONAL MOMENTS</span><span class="gallery-expand" aria-hidden="true">↗</span>
+      </button>
+    </figure>
+    <figure class="gallery-tile gallery-tile-two">
+      <button class="gallery-open" type="button" aria-label="View portrait photo 2">
         <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.53.jpeg" alt="Portrait of Shuvo Raj in warm evening light" loading="lazy">
-        <span class="gallery-photo-index">02 / PORTRAIT</span>
-      </figure>
-      <figure class="gallery-photo gallery-slide" aria-hidden="true">
+        <span class="gallery-photo-index">02 / PORTRAIT</span><span class="gallery-expand" aria-hidden="true">↗</span>
+      </button>
+    </figure>
+    <figure class="gallery-tile gallery-tile-three">
+      <button class="gallery-open" type="button" aria-label="View evening photo 3">
         <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.54.jpeg" alt="Shuvo Raj enjoying a quiet rooftop evening" loading="lazy">
-        <span class="gallery-photo-index">03 / EVENING</span>
-      </figure>
-    </div>
-    <div class="gallery-slider-controls" aria-label="Choose a photo">
-      <button class="gallery-dot is-active" type="button" aria-label="Show photo 1" aria-pressed="true"></button>
-      <button class="gallery-dot" type="button" aria-label="Show photo 2" aria-pressed="false"></button>
-      <button class="gallery-dot" type="button" aria-label="Show photo 3" aria-pressed="false"></button>
-    </div>
+        <span class="gallery-photo-index">03 / EVENING</span><span class="gallery-expand" aria-hidden="true">↗</span>
+      </button>
+    </figure>
   </div>
+  <p class="gallery-hint">Click any photo to view it in full size.</p>
 </section>
 
 <!-- FEATURED PROJECT SECTION -->
@@ -609,41 +609,46 @@ aria-label="Facebook">f</a>
 
 <script>
 (() => {
-  const slider = document.querySelector('.personal-gallery-slider');
-  if (!slider) return;
-  const slides = [...slider.querySelectorAll('.gallery-slide')];
-  const dots = [...slider.querySelectorAll('.gallery-dot')];
-  if (slides.length < 2) return;
-  let current = 0;
-  let timer;
-  const show = (index) => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      const active = i === current;
-      slide.classList.toggle('is-active', active);
-      slide.setAttribute('aria-hidden', String(!active));
-    });
-    dots.forEach((dot, i) => {
-      const active = i === current;
-      dot.classList.toggle('is-active', active);
-      dot.setAttribute('aria-pressed', String(active));
-    });
+  const gallery = document.querySelector('.personal-gallery-masonry');
+  if (!gallery) return;
+  const lightbox = document.createElement('div');
+  lightbox.className = 'gallery-lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'Full size photo viewer');
+  lightbox.innerHTML = '<button class="gallery-lightbox-close" type="button" aria-label="Close photo viewer">×</button><button class="gallery-lightbox-prev" type="button" aria-label="Previous photo">‹</button><img class="gallery-lightbox-image" alt=""><button class="gallery-lightbox-next" type="button" aria-label="Next photo">›</button><p class="gallery-lightbox-caption"></p>';
+  document.body.appendChild(lightbox);
+  const buttons = [...gallery.querySelectorAll('.gallery-open')];
+  const image = lightbox.querySelector('.gallery-lightbox-image');
+  const caption = lightbox.querySelector('.gallery-lightbox-caption');
+  let current = 0, previousFocus = null;
+  const show = index => {
+    current = (index + buttons.length) % buttons.length;
+    const source = buttons[current].querySelector('img');
+    image.src = source.src; image.alt = source.alt;
+    caption.textContent = buttons[current].querySelector('.gallery-photo-index')?.textContent || '';
   };
-  const stop = () => window.clearInterval(timer);
-  const start = () => {
-    stop();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      timer = window.setInterval(() => show(current + 1), 4200);
-    }
+  const close = () => {
+    lightbox.classList.remove('is-open');
+    document.body.classList.remove('gallery-lightbox-open');
+    if (previousFocus) previousFocus.focus();
   };
-  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
-  slider.addEventListener('mouseenter', stop);
-  slider.addEventListener('mouseleave', start);
-  slider.addEventListener('focusin', stop);
-  slider.addEventListener('focusout', start);
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  show(0);
-  start();
+  buttons.forEach((button,index) => button.addEventListener('click', () => {
+    previousFocus = button; show(index);
+    lightbox.classList.add('is-open');
+    document.body.classList.add('gallery-lightbox-open');
+    lightbox.querySelector('.gallery-lightbox-close').focus();
+  }));
+  lightbox.querySelector('.gallery-lightbox-close').addEventListener('click', close);
+  lightbox.querySelector('.gallery-lightbox-prev').addEventListener('click', () => show(current - 1));
+  lightbox.querySelector('.gallery-lightbox-next').addEventListener('click', () => show(current + 1));
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) close(); });
+  document.addEventListener('keydown', event => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
 })();
 </script>
 
