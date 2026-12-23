@@ -1421,3 +1421,10 @@ body {
 .project-card:hover .project-art img{transform:scale(1.055);filter:saturate(1.12) brightness(1.06);}
 @media(max-width:680px){.skill-art img,.project-art img{min-height:175px;}}
 @media(prefers-reduced-motion:reduce){.skill-art img,.project-art img{transition:none}}
+
+
+/* Skills image visibility fix: keep artwork above decorative orbit layers */
+.skills-visual-grid .skill-art{isolation:isolate;}
+.skills-visual-grid .skill-art::before,.skills-visual-grid .skill-art::after{z-index:0;pointer-events:none;}
+.skills-visual-grid .skill-art img{position:relative;z-index:2;width:100%;height:100%;min-height:190px;object-fit:cover;display:block;}
+@media(max-width:680px){.skills-visual-grid .skill-art{height:210px;}.skills-visual-grid .skill-art img{min-height:175px;}}
