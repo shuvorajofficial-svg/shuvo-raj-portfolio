@@ -155,19 +155,26 @@ ABOUT ME <span>♙</span>
     </div>
     <p class="gallery-note">Personal moments, captured along the way.</p>
   </div>
-  <div class="personal-gallery-grid">
-    <figure class="gallery-photo gallery-photo-featured">
-      <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.52.jpeg" alt="Shuvo Raj sharing a personal moment outdoors" loading="lazy">
-      <span class="gallery-photo-index">01 / PERSONAL MOMENTS</span>
-    </figure>
-    <figure class="gallery-photo">
-      <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.53.jpeg" alt="Portrait of Shuvo Raj in warm evening light" loading="lazy">
-      <span class="gallery-photo-index">02 / PORTRAIT</span>
-    </figure>
-    <figure class="gallery-photo">
-      <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.54.jpeg" alt="Shuvo Raj enjoying a quiet rooftop evening" loading="lazy">
-      <span class="gallery-photo-index">03 / EVENING</span>
-    </figure>
+  <div class="personal-gallery-slider" aria-label="Rotating personal photo gallery">
+    <div class="personal-gallery-grid">
+      <figure class="gallery-photo gallery-slide is-active" aria-hidden="false">
+        <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.52.jpeg" alt="Shuvo Raj sharing a personal moment outdoors" loading="eager">
+        <span class="gallery-photo-index">01 / PERSONAL MOMENTS</span>
+      </figure>
+      <figure class="gallery-photo gallery-slide" aria-hidden="true">
+        <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.53.jpeg" alt="Portrait of Shuvo Raj in warm evening light" loading="lazy">
+        <span class="gallery-photo-index">02 / PORTRAIT</span>
+      </figure>
+      <figure class="gallery-photo gallery-slide" aria-hidden="true">
+        <img src="assets/images/WhatsApp%20Image%202026-12-24%20at%2004.07.54.jpeg" alt="Shuvo Raj enjoying a quiet rooftop evening" loading="lazy">
+        <span class="gallery-photo-index">03 / EVENING</span>
+      </figure>
+    </div>
+    <div class="gallery-slider-controls" aria-label="Choose a photo">
+      <button class="gallery-dot is-active" type="button" aria-label="Show photo 1" aria-pressed="true"></button>
+      <button class="gallery-dot" type="button" aria-label="Show photo 2" aria-pressed="false"></button>
+      <button class="gallery-dot" type="button" aria-label="Show photo 3" aria-pressed="false"></button>
+    </div>
   </div>
 </section>
 
@@ -598,6 +605,47 @@ aria-label="Facebook">f</a>
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/transitions.js"></script>
+
+
+<script>
+(() => {
+  const slider = document.querySelector('.personal-gallery-slider');
+  if (!slider) return;
+  const slides = [...slider.querySelectorAll('.gallery-slide')];
+  const dots = [...slider.querySelectorAll('.gallery-dot')];
+  if (slides.length < 2) return;
+  let current = 0;
+  let timer;
+  const show = (index) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-pressed', String(active));
+    });
+  };
+  const stop = () => window.clearInterval(timer);
+  const start = () => {
+    stop();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = window.setInterval(() => show(current + 1), 4200);
+    }
+  };
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+  slider.addEventListener('focusin', stop);
+  slider.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  show(0);
+  start();
+})();
+</script>
 
 </body>
 </html>
