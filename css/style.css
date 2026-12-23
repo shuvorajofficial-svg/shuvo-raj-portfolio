@@ -1338,3 +1338,35 @@ body {
 @keyframes serviceOrbit{to{transform:rotate(360deg)}}
 @media(max-width:680px){.service-card>.number,.service-card>h2,.service-card>p{margin-left:19px;margin-right:19px}.service-art{height:165px}}
 @media(prefers-reduced-motion:reduce){.service-art:before,.service-art:after{animation:none}.service-card,.service-art>span{transition:none}}
+
+
+/* Contact page — animated communication illustration */
+.contact-visual-section { padding-top: 12px; padding-bottom: 22px; }
+.contact-visual {
+  min-height: 330px; position:relative; overflow:hidden; isolation:isolate;
+  display:grid; place-items:center; border:1px solid rgba(232,121,189,.24);
+  border-radius:22px; background:radial-gradient(ellipse at 50% 48%,#50305f 0%,#281936 42%,#171020 78%);
+  box-shadow:0 20px 55px rgba(0,0,0,.24);
+}
+.contact-visual-glow { position:absolute; width:250px;height:250px;border-radius:50%;background:#e879bd55;filter:blur(65px);animation:contactGlow 5s ease-in-out infinite alternate; }
+.contact-visual-orbit { position:absolute;width:360px;height:145px;border:1px solid #e9a9d744;border-radius:50%;transform:rotate(-22deg); }
+.contact-visual-orbit.orbit-two { width:430px;height:190px;transform:rotate(28deg);border-color:#b58de055; }
+.contact-visual-card { position:relative;z-index:2;width:min(330px,68vw);height:205px;border:1px solid #f4c4e777;border-radius:16px;background:linear-gradient(145deg,#493050,#21162e);box-shadow:0 25px 55px #0008;transform:perspective(800px) rotateX(5deg) rotateY(-8deg);animation:contactFloat 4.5s ease-in-out infinite; }
+.contact-visual-top {height:31px;display:flex;align-items:center;gap:5px;padding:0 12px;border-bottom:1px solid #ffffff18;color:#d9b5d6;font:700 7px "Space Grotesk";letter-spacing:1.8px}
+.contact-visual-top i {width:6px;height:6px;border-radius:50%;background:#f3a6d2}.contact-visual-top i:nth-child(2){background:#d8b77d}.contact-visual-top i:nth-child(3){background:#91cbb0}.contact-visual-top span{margin-left:auto}
+.contact-visual-screen {height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#70446f,#251a36 70%); }
+.contact-visual-screen>b {font:700 35px "Space Grotesk";letter-spacing:4px;color:#fff;margin-top:5px;text-shadow:0 0 20px #e879bd88}
+.contact-visual-screen>b span {color:var(--pink)}
+.contact-visual-screen small {font-size:9px;color:#d9c5df;letter-spacing:.5px}
+.contact-visual-envelope {width:49px;height:34px;position:relative;border:1px solid #f3b8df;border-radius:5px;background:linear-gradient(145deg,#e9a6d2,#8f5a9c);box-shadow:0 0 25px #e879bd55;overflow:hidden}
+.contact-visual-envelope:before,.contact-visual-envelope:after {content:"";position:absolute;top:-13px;width:34px;height:34px;border:1px solid #ffe3f5;transform:rotate(45deg)}
+.contact-visual-envelope:before{left:-17px}.contact-visual-envelope:after{right:-17px}
+.contact-visual-base {position:absolute;left:12%;right:12%;bottom:-12px;height:12px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#8f5c98,#e9a6d2,#8f5c98);filter:drop-shadow(0 7px 8px #0008)}
+.contact-float {position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #ffffff35;border-radius:12px;background:#21152edb;backdrop-filter:blur(10px);color:#f6b9dc;font-size:18px;box-shadow:0 10px 25px #0005;animation:contactFloat 3.8s ease-in-out infinite}
+.contact-float small {font:700 7px "Space Grotesk";letter-spacing:1px;color:#f8e8f4}
+.float-mail{left:14%;top:22%}.float-chat{right:14%;bottom:22%;animation-delay:.7s}
+.contact-visual-caption {position:absolute;bottom:17px;color:#d8b8d8;font:700 8px "Space Grotesk";letter-spacing:2.5px}
+@keyframes contactFloat {0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes contactGlow {from{opacity:.45;scale:.85}to{opacity:.9;scale:1.15}}
+@media(max-width:680px){.contact-visual{min-height:285px;border-radius:16px}.contact-visual-card{height:185px}.contact-visual-screen{height:125px}.float-mail{left:4%;top:17%}.float-chat{right:4%;bottom:19%}.contact-float{padding:8px 10px;font-size:15px}.contact-visual-orbit{width:270px}.contact-visual-orbit.orbit-two{width:320px}}
+@media(prefers-reduced-motion:reduce){.contact-visual-glow,.contact-visual-card,.contact-float{animation:none}}
