@@ -1187,3 +1187,32 @@ body {
   .gallery-photo { animation: none; }
   .gallery-photo img { transition: none; }
 }
+
+/* Skills page — illustrated skill demonstrations */
+.skills-showcase { padding-top: 18px; }
+.skills-showcase-intro { margin: 0 0 26px; }
+.skills-showcase-intro h2 { margin: 0 0 8px; font: 400 clamp(27px,3vw,38px)/1.2 "DM Sans",sans-serif; }
+.skills-showcase-intro > p:last-child { color: var(--muted); font-size: 14px; margin: 0; }
+.skills-visual-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.skill-visual-card { min-width: 0; overflow: hidden; padding: 0 0 22px; border: 1px solid rgba(232,121,189,.18); transition: transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
+.skill-visual-card:hover { transform: translateY(-6px); border-color: rgba(232,121,189,.58); box-shadow: 0 18px 42px rgba(0,0,0,.25),0 0 24px rgba(232,121,189,.08); }
+.skill-art { height: 235px; display: grid; place-items: center; overflow: hidden; position: relative; background: radial-gradient(ellipse at 50% 48%,rgba(151,82,165,.28),transparent 67%),linear-gradient(135deg,#21132e,#130d1d); border-bottom: 1px solid rgba(232,121,189,.16); }
+.skill-art::before,.skill-art::after { content:""; position:absolute; width:180px;height:180px;border:1px solid rgba(232,121,189,.14);border-radius:50%; animation: skillOrbit 18s linear infinite; }
+.skill-art::after { width:230px;height:120px;transform:rotate(-28deg);animation-direction:reverse; }
+.skill-art svg { width:100%;height:100%;max-width:560px;position:relative;z-index:1;transition:transform .55s ease; }
+.skill-visual-card:hover .skill-art svg { transform:scale(1.045); }
+.skill-visual-card > .eyebrow,.skill-visual-card > h2,.skill-card-copy,.skill-visual-card > .tags { margin-left:24px;margin-right:24px; }
+.skill-visual-card > .eyebrow { margin-top:21px;margin-bottom:7px; }
+.skill-visual-card > h2 { margin-top:0;margin-bottom:8px;font:600 23px "Space Grotesk",sans-serif; }
+.skill-card-copy { color:var(--muted);font-size:13px;line-height:1.7;margin-top:0;margin-bottom:15px; }
+.skill-visual-card > .tags { gap:7px; }
+@keyframes skillOrbit { from { transform:rotate(0deg) scale(1); } to { transform:rotate(360deg) scale(1.04); } }
+@media(max-width:760px) {
+  .skills-visual-grid { grid-template-columns:1fr;gap:16px; }
+  .skill-art { height:210px; }
+  .skill-visual-card > .eyebrow,.skill-visual-card > h2,.skill-card-copy,.skill-visual-card > .tags { margin-left:19px;margin-right:19px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .skill-art::before,.skill-art::after { animation:none; }
+  .skill-visual-card,.skill-art svg { transition:none; }
+}
